@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Portfolio Manager</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-row">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">ZH</span>
+        <span><span data-cfg="name">Zameer Hussain</span> — Admin</span>
+      </a>
+      <nav class="nav-buttons">
+        <a href="index.html">← Back to Site</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+
+    <!-- Password gate -->
+    <div id="admin-gate" class="admin-card">
+      <span class="eyebrow">Restricted</span>
+      <h2 style="margin:14px 0 20px; font-size:1.4rem;">Admin Login</h2>
+      <form id="admin-login-form">
+        <div class="field">
+          <label for="admin-pass">Password</label>
+          <input type="password" id="admin-pass" autocomplete="off" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Enter</button>
+        <div class="form-msg" id="login-msg"></div>
+      </form>
+      <p style="color:var(--text-dim); font-size:0.78rem; margin-top:16px;">
+        This is a simple device-level lock, not real security — don't use it to protect anything sensitive.
+        Set your password in <code>js/config.js</code>.
+      </p>
+    </div>
+
+    <!-- Admin panel (hidden until login) -->
+    <div id="admin-panel" style="display:none;">
+
+      <div class="admin-card" style="margin-bottom:24px;">
+        <span class="eyebrow">Add Project</span>
+        <h2 style="margin:14px 0 20px; font-size:1.4rem;">Add a client thumbnail</h2>
+        <form id="add-item-form">
+          <div class="field">
+            <label for="item-title">Project title</label>
+            <input type="text" id="item-title" placeholder="e.g. Minecraft Survival Ep. 12" required>
+          </div>
+          <div class="field">
+            <label for="item-category">Category</label>
+            <input type="text" id="item-category" placeholder="e.g. Gaming, Vlog, Tech, Podcast">
+          </div>
+          <div class="field">
+            <label for="item-client">Client name (optional)</label>
+            <input type="text" id="item-client" placeholder="e.g. Channel or client name">
+          </div>
+          <div class="field">
+            <label>Thumbnail image</label>
+            <div class="upload-box">
+              <span>📷 Tap to upload the finished thumbnail</span>
+              <div class="hint">PNG or JPG works best, 16:9</div>
+              <input type="file" id="item-image" accept="image/*">
+            </div>
+            <img id="admin-preview" alt="Preview">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Add to Portfolio</button>
+          <div class="form-msg" id="add-item-msg"></div>
+        </form>
+      </div>
+
+      <div class="admin-card" style="margin-bottom:24px;">
+        <span class="eyebrow">Current Projects (this device)</span>
+        <h2 style="margin:14px 0 20px; font-size:1.2rem;">Manage added projects</h2>
+        <div id="admin-item-list"></div>
+      </div>
+
+      <div class="admin-card">
+        <span class="eyebrow">Publish</span>
+        <h2 style="margin:14px 0 10px; font-size:1.2rem;">Make it visible to every visitor</h2>
+        <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:18px;">
+          Projects you add above only show on <em>this browser</em> right now. To make them show for
+          everyone who visits your live site, download the updated data file and replace
+          <code>data/portfolio-data.js</code> in your website folder, then re-upload your site.
+        </p>
+        <button id="export-btn" class="btn btn-cyan">Download portfolio-data.js</button>
+      </div>
+
+      <button id="admin-logout" class="btn btn-outline" style="margin-top:20px;">Log Out</button>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="data/portfolio-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
